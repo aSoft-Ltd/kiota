@@ -43,7 +43,7 @@ class AndroidFileOpener(
         mimeType = mimeType
     )
 
-    private fun openPublic(file: File, mimeType: String?) = run {
+    private fun openPublic(file: File, mimeType: String?) : FileOpenResult<FileOpenExplanation> = run {
         return@run open(
             uri = file.toUri() ?: return Failure(UnknownFile(file)),
             mimeType = mimeType

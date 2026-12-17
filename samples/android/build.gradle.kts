@@ -2,7 +2,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    kotlin("multiplatform")
     id("org.jetbrains.compose")
     kotlin("plugin.compose")
 }
@@ -46,25 +45,33 @@ android {
     }
 }
 
-kotlin {
-    androidTarget {
-        compilations.all {
-            compileTaskProvider {
-                compilerOptions.jvmTarget = JvmTarget.JVM_17
-            }
-        }
-    }
+//kotlin {
+//    androidTarget {
+//        compilations.all {
+//            compileTaskProvider {
+//                compilerOptions.jvmTarget = JvmTarget.JVM_17
+//            }
+//        }
+//    }
+//
+//    sourceSets {
+//        commonMain.dependencies {
+//            implementation(projects.kiotaSamplesShared)
+//        }
+//
+//        androidMain.dependencies {
+//            implementation(compose.preview)
+//            implementation(kotlinx.coroutines.android)
+//            implementation("androidx.activity:activity-compose:1.9.2")
+//            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+//        }
+//    }
+//}
 
-    sourceSets {
-        commonMain.dependencies {
-            implementation(projects.kiotaSamplesShared)
-        }
-
-        androidMain.dependencies {
-            implementation(compose.preview)
-            implementation(kotlinx.coroutines.android)
-            implementation("androidx.activity:activity-compose:1.9.2")
-            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
-        }
-    }
+dependencies {
+    implementation(projects.kiotaSamplesShared)
+    implementation(compose.preview)
+    implementation(kotlinx.coroutines.android)
+    implementation("androidx.activity:activity-compose:1.9.2")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 }

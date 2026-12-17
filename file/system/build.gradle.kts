@@ -1,5 +1,5 @@
 plugins {
-    id("com.android.library")
+    alias(androidx.plugins.library.multi.platform)
     kotlin("multiplatform")
     kotlin("plugin.serialization")
     id("tz.co.asoft.library")
@@ -7,22 +7,12 @@ plugins {
 
 description = "A kotlin multiplatform implementation of files on diffrent file systems"
 
-configureAndroid("src/androidMain") {
-    namespace = "tz.co.asoft.kiota.file.system"
-    compileSdkVersion(apiLevel = androidx.versions.compile.sdk.get().toInt())
-    defaultConfig {
-        minSdk = 8
-    }
-
-    lintOptions {
-        isWarningsAsErrors = false
-        isAbortOnError = false
-        isIgnoreTestSources = true
-    }
-}
-
 kotlin {
-    if (Targeting.ANDROID) androidTarget { library() }
+    if (Targeting.ANDROID) android {
+        namespace = "tz.co.asoft.kiota.file.system"
+        minSdk = 8
+        compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
+    }
     if (Targeting.JVM) jvm { library() }
     if (Targeting.JS) js(IR) { library() } //
     if (Targeting.WASM) wasmJs { library() }

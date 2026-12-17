@@ -1,5 +1,5 @@
 plugins {
-    id("com.android.library")
+    alias(androidx.plugins.library.multi.platform)
     kotlin("multiplatform")
     id("org.jetbrains.compose")
     kotlin("plugin.compose")
@@ -8,22 +8,12 @@ plugins {
 
 description = "A compose way of reading local files and displaying them in compose ui"
 
-configureAndroid("src/androidMain") {
-    namespace = "tz.co.asoft.kiota.file.compose"
-    compileSdkVersion(apiLevel = androidx.versions.compile.sdk.get().toInt())
-    defaultConfig {
-        minSdk = 8
-    }
-
-    lintOptions {
-        isWarningsAsErrors = false
-        isAbortOnError = false
-        isIgnoreTestSources = true
-    }
-}
-
 kotlin {
-    if(Targeting.ANDROID) androidTarget { library() }
+    if(Targeting.ANDROID) android {
+        namespace = "tz.co.asoft.kiota.file.compose"
+        minSdk = 8
+        compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
+    }
     if (Targeting.JVM) jvm { library() }
     if (Targeting.JS) js { browser() } // untill https://youtrack.jetbrains.com/issue/KT-80014 gets fixed
     if (Targeting.WASM) wasmJs { browser() }
